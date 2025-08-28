@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--
+    NOTE:
+    This is a plain HTML + JavaScript portfolio for GitHub Pages (no build tools).
+    If you saw an error like: "SyntaxError: /index.tsx: Unexpected token (1:0)",
+    that happens when trying to run a .tsx (JSX/TypeScript) file without a bundler.
+    Use THIS file as index.html and do not rename it to .tsx. No JSX/TS features are used.
+  -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ramesh Hariharan – Portfolio</title>
+  <meta name="description" content="Personal portfolio: projects, experience, blog and contact." />
+  <meta name="theme-color" content="#111827" />
+  <meta property="og:title" content="Ramesh Hariharan – Portfolio" />
+  <meta property="og:description" content="Projects, experience, blog and contact." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/9919?s=200&v=4" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='100%25' height='100%25' rx='24' fill='%23111827'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='72' fill='white'%3E%3C![CDATA[%F0%9F%93%9D]]%3E%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --bg:#0b0f17;--fg:#e5e7eb;--muted:#9ca3af;--card:#111827;--accent:#60a5fa;--ring:#2563eb;--chip:#1f2937;--ok:#34d399;--warn:#f59e0b;--err:#ef4444;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1080px;margin:auto;padding:24px}
+    header{position:sticky;top:0;background:linear-gradient(180deg, rgba(11,15,23,.9) 60%, rgba(11,15,23,0));backdrop-filter:saturate(120%) blur(8px);z-index:50}
+    nav{display:flex;align-items:center;gap:16px;justify-content:space-between}
+    .nav-links a{margin:0 8px;padding:8px 10px;border-radius:12px}
+    .nav-links a:hover{background:var(--chip)}
+    .btn{display:inline-flex;gap:8px;align-items:center;background:var(--accent);color:#0b0f17;padding:10px 14px;border:none;border-radius:14px;font-weight:700}
+    .btn:hover{filter:brightness(.95);text-decoration:none}
+    .muted{color:var(--muted)}
+    .grid{display:grid;gap:16px}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding-top:32px}
+    .card{background:var(--card);border:1px solid #1f2937;border-radius:20px;padding:20px}
+    .chip{display:inline-flex;align-items:center;gap:6px;background:var(--chip);padding:6px 10px;border-radius:999px;font-size:12px;color:#cbd5e1;margin:4px 6px 0 0}
+    .section-title{font-size:24px;margin:6px 0 14px}
+    .projects{grid-template-columns:repeat(12,1fr)}
+    .project{grid-column:span 12}
+    @media(min-width:700px){.project{grid-column:span 6}}
+    .project h3{margin:.2rem 0}
+    .tags{margin-top:8px}
+    .timeline{position:relative;padding-left:20px}
+    .timeline::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:#223049}
+    .timeline-item{position:relative;margin:14px 0;padding-left:12px}
+    .timeline-item::before{content:"";position:absolute;left:-6px;top:8px;width:12px;height:12px;border-radius:999px;background:var(--accent);box-shadow:0 0 0 4px rgba(96,165,250,.18)}
+    footer{margin:40px 0 20px}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;background:#0b1220;border:1px solid #223049;border-bottom-width:2px;padding:2px 6px;border-radius:8px}
+    .flex{display:flex;gap:10px;align-items:center}
+    .right{justify-content:flex-end}
+    .search{width:100%;padding:10px 12px;border-radius:12px;border:1px solid #1f2937;background:#0b1220;color:var(--fg)}
+    .divider{height:1px;background:#1f2937;margin:8px 0 16px}
+    .avatar{width:170px;height:170px;border-radius:24px;border:1px solid #1f2937;object-fit:cover}
+    .toggle{background:#0b1220;border:1px solid #1f2937;border-radius:12px;padding:8px 10px}
+    .toast{position:fixed;bottom:16px;right:16px;background:var(--card);border:1px solid #1f2937;border-radius:14px;padding:10px 12px;display:none}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .two-col{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:900px){.two-col{grid-template-columns:1fr 1fr}}
+    details.summary-card{margin-top:30px}
+    details.summary-card > summary{cursor:pointer;padding:10px 12px;background:var(--chip);border-radius:12px}
+    #testResults{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;white-space:pre-wrap}
+    .pass{color:var(--ok)}
+    .fail{color:var(--err)}
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="flex">
+          <strong>rameshhariharan</strong>
+        </div>
+        <div class="nav-links" role="navigation" aria-label="Primary">
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#blog">Blog</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="flex right">
+          <button id="themeToggle" class="toggle" aria-label="Toggle theme">🌗</button>
+          <a class="btn" href="#contact">Hire me</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <div>
+        <h1 style="font-size:clamp(32px,3.2vw,48px);margin:.2em 0 .3em;">Hi, I'm <span style="color:var(--accent)">Ramesh Hariharan</span> 👋</h1>
+        <p class="muted" style="font-size:18px">Full‑stack engineer focused on building reliable, secure and delightful data‑driven apps. I ship fast, test thoroughly, and love great DX.</p>
+        <div style="margin:16px 0 8px">
+          <span class="chip">TypeScript</span>
+          <span class="chip">React</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">Python</span>
+          <span class="chip">Snowflake</span>
+          <span class="chip">Security</span>
+        </div>
+        <div class="flex" style="margin-top:16px">
+          <a class="btn" href="#projects">View Projects</a>
+          <a style="margin-left:6px" href="resume.pdf" download>Download résumé ↗</a>
+        </div>
+      </div>
+      <div class="card">
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/583231?v=4" alt="Headshot" />
+        <div class="divider"></div>
+        <p class="muted">Available for freelance and full‑time roles.</p>
+        <div class="flex">
+          <a href="https://github.com/yourname" aria-label="GitHub">🐙</a>
+          <a href="https://www.linkedin.com/in/yourname" aria-label="LinkedIn">💼</a>
+          <a href="mailto:you@example.com" aria-label="Email">✉️</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" style="margin-top:34px">
+      <div class="two-col">
+        <div>
+          <h2 class="section-title">Projects</h2>
+          <p class="muted">A few things I’ve built. Filter by tech or search.</p>
+        </div>
+        <div class="flex right">
+          <input id="search" class="search" placeholder="Search projects… (e.g. security, react)" />
+        </div>
+      </div>
+      <div id="tagBar" class="flex" style="flex-wrap:wrap;margin:8px 0 12px"></div>
+      <div id="projectGrid" class="grid projects"></div>
+
+      <details class="summary-card">
+        <summary>Tests (click to expand)</summary>
+        <div id="testResults" class="card" aria-live="polite"></div>
+      </details>
+    </section>
+
+    <section id="experience" style="margin-top:30px">
+      <h2 class="section-title">Experience</h2>
+      <div class="card">
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <section id="skills" style="margin-top:30px">
+      <h2 class="section-title">Skills</h2>
+      <div class="card">
+        <div id="skillsWrap" class="flex" style="flex-wrap:wrap"></div>
+      </div>
+    </section>
+
+    <section id="blog" style="margin-top:30px">
+      <h2 class="section-title">Blog</h2>
+      <div class="card">
+        <ul id="blogList"></ul>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:30px">
+      <h2 class="section-title">Contact</h2>
+      <div class="card">
+        <p>Want to collaborate or have a role in mind? Email me at <a href="mailto:you@example.com">you@example.com</a> or DM on LinkedIn. For GitHub Pages, this site is 100% static—no backend needed.</p>
+        <form onsubmit="copyEmail(event)" class="two-col">
+          <label>
+            <span>Your email</span>
+            <input class="search" type="email" placeholder="name@company.com" required />
+          </label>
+          <label>
+            <span>Message</span>
+            <input class="search" type="text" placeholder="Let's build something great…" required />
+          </label>
+          <div>
+            <button class="btn" type="submit">Copy my email & open mail app</button>
+          </div>
+        </form>
+        <div id="toast" class="toast">Email copied ✅</div>
+      </div>
+    </section>
+
+    <footer class="container">
+      <div class="divider"></div>
+      <small class="muted">© <span id="year"></span> Ramesh Hariharan. Built with vanilla HTML/CSS/JS. Hosted on GitHub Pages.</small>
+    </footer>
+  </main>
+
+  <script>
+    // ---- Editable data ----
+    const DATA = {
+      skills:["TypeScript","React","Next.js","Node.js","Python","FastAPI","PostgreSQL","Snowflake","Airflow","Azure","AWS","Docker","Kubernetes","CI/CD","Testing","Security","LLMs","Prompt Engineering"],
+      tags:["react","security","python","typescript","node","data","cloud","open-source"],
+      projects:[
+        {title:"SecureTask – Zero‑trust jobs",desc:"A job runner with signed payloads, OIDC, and audit logs.",link:"https://github.com/yourname/securetask",img:"https://picsum.photos/seed/secure/600/360",tags:["security","node","cloud"]},
+        {title:"Dataplate – ELT on rails",desc:"Opinionated pipeline runner for ELT with Snowflake.",link:"https://github.com/yourname/dataplate",img:"https://picsum.photos/seed/data/600/360",tags:["data","python","cloud"]},
+        {title:"LiteDashboards",desc:"Tiny, fast dashboards with real‑time widgets.",link:"https://github.com/yourname/litedash",img:"https://picsum.photos/seed/dash/600/360",tags:["react","typescript"]},
+        {title:"OpenAudit",desc:"CLI + web UI to probe .NET apps for common vulns.",link:"https://github.com/yourname/openaudit",img:"https://picsum.photos/seed/audit/600/360",tags:["security","open-source","python"]}
+      ],
+      timeline:[
+        {role:"Senior Security Engineer", org:"ACME Corp", period:"2023 – Present", details:["Led security reviews for 20+ services","Built secret scanning automation","Partnered with data team on governance"]},
+        {role:"Software Engineer", org:"Contoso", period:"2020 – 2023", details:["Designed multi‑tenant platform","Cut CI time by 45%","Mentored 5 engineers"]}
+      ],
+      blog:[
+        {title:"Hardening a modern React app", href:"https://yourblog.example/react-hardening", date:"2025-06-12"},
+        {title:"ELT on Snowflake: a pragmatic path", href:"https://yourblog.example/elt-snowflake", date:"2025-04-03"}
+      ]
+    }
+
+    // ---- Theme toggle (no JSX/TS, plain JS) ----
+    const themeToggle=document.getElementById('themeToggle');
+    const saved=localStorage.getItem('theme');
+    if(saved){document.documentElement.dataset.theme=saved; if(saved==='light'){setLight();}}
+    function setLight(){
+      document.body.style.setProperty('--bg','#f9fafb');
+      document.body.style.setProperty('--fg','#0b1220');
+      document.body.style.setProperty('--muted','#475569');
+      document.body.style.setProperty('--card','#ffffff');
+      document.body.style.setProperty('--chip','#eef2ff');
+      document.body.style.setProperty('--accent','#2563eb');
+    }
+    themeToggle.addEventListener('click',()=>{
+      const isLight=document.body.style.getPropertyValue('--bg')==='#f9fafb';
+      if(!isLight){ setLight(); localStorage.setItem('theme','light'); }
+      else { localStorage.setItem('theme','dark'); location.reload(); }
+    });
+
+    // ---- Pure filtering logic (testable) ----
+    function filterProjectsPure(projects, query, tag){
+      const q=(query||'').toLowerCase().trim();
+      let list=projects.filter(p=>{
+        if(!q) return true;
+        return p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || (p.tags||[]).some(t=>String(t).toLowerCase().includes(q));
+      });
+      if(tag && tag!=='all') list=list.filter(p=>(p.tags||[]).includes(tag));
+      return list;
+    }
+
+    // ---- DOM binding ----
+    const grid=document.getElementById('projectGrid');
+    const tagBar=document.getElementById('tagBar');
+    const search=document.getElementById('search');
+
+    function renderTags(){
+      tagBar.innerHTML='';
+      const allTags=['all',...DATA.tags];
+      allTags.forEach(function(t){
+        const b=document.createElement('button');
+        b.className='chip'; b.textContent=t; b.addEventListener('click', function(){ filter(t); });
+        tagBar.appendChild(b);
+      });
+    }
+
+    function card(p){
+      const el=document.createElement('article');
+      el.className='card project';
+      // Avoid JSX: plain string templates only
+      var tagsHtml=(p.tags||[]).map(function(t){ return '<span class="chip">'+t+'</span>'; }).join('');
+      el.innerHTML=
+        '<a href="'+p.link+'" target="_blank" rel="noopener">\n'+
+        '  <img alt="'+p.title+'" src="'+p.img+'" style="width:100%;height:180px;object-fit:cover;border-radius:12px;border:1px solid #1f2937"/>\n'+
+        '</a>\n'+
+        '<h3>'+p.title+'</h3>\n'+
+        '<p class="muted">'+p.desc+'</p>\n'+
+        '<div class="tags">'+tagsHtml+'</div>';
+      return el;
+    }
+
+    function render(list){
+      grid.innerHTML='';
+      list.forEach(function(p){ grid.appendChild(card(p)); });
+    }
+
+    function filter(tag){
+      var list=filterProjectsPure(DATA.projects, search.value, tag);
+      render(list);
+    }
+
+    search.addEventListener('input', function(){ filter(); });
+
+    // Experience
+    const tl=document.getElementById('timeline');
+    DATA.timeline.forEach(function(i){
+      const box=document.createElement('div');
+      box.className='timeline-item';
+      var detailsHtml=(i.details||[]).map(function(d){ return '<li>'+d+'</li>'; }).join('');
+      box.innerHTML='<strong>'+i.role+'</strong> · '+i.org+' <span class="muted">('+i.period+')</span><ul>'+detailsHtml+'</ul>';
+      tl.appendChild(box);
+    });
+
+    // Skills
+    const skillsWrap=document.getElementById('skillsWrap');
+    DATA.skills.forEach(function(s){
+      const x=document.createElement('span');
+      x.className='chip'; x.textContent=s; skillsWrap.appendChild(x);
+    });
+
+    // Blog
+    const blog=document.getElementById('blogList');
+    DATA.blog.forEach(function(p){
+      const li=document.createElement('li');
+      li.innerHTML='<a href="'+p.href+'" target="_blank" rel="noopener">'+p.title+'</a> <span class="muted">· '+new Date(p.date).toLocaleDateString()+'</span>';
+      blog.appendChild(li);
+    });
+
+    // Init
+    renderTags();
+    render(DATA.projects);
+    document.getElementById('year').textContent=new Date().getFullYear();
+
+    // Contact helper with graceful clipboard fallback
+    function copyEmail(e){
+      e.preventDefault();
+      const email='you@example.com';
+      function showToast(){ const t=document.getElementById('toast'); t.style.display='block'; setTimeout(function(){t.style.display='none'},2000); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(function(){ showToast(); window.location.href='mailto:'+email; })
+          .catch(function(){ window.location.href='mailto:'+email; });
+      } else {
+        // Fallback for non-secure contexts (file://) or older browsers
+        const tmp=document.createElement('input'); tmp.value=email; document.body.appendChild(tmp); tmp.select(); try{document.execCommand('copy');}catch(_){} document.body.removeChild(tmp);
+        showToast(); window.location.href='mailto:'+email;
+      }
+    }
+
+    // ---- Minimal test runner (no frameworks) ----
+    (function runTests(){
+      const out=document.getElementById('testResults');
+      function log(msg, cls){ const p=document.createElement('div'); p.className=cls||''; p.textContent=msg; out.appendChild(p); }
+      function assertEqual(a,b,msg){ if(a!==b) throw new Error(msg+" (expected "+b+", got "+a+")"); }
+      function assertTrue(cond,msg){ if(!cond) throw new Error(msg||'Assertion failed'); }
+      const tests=[
+        {name:'empty query returns all', fn:function(){
+          const res=filterProjectsPure(DATA.projects,'','all');
+          assertEqual(res.length, DATA.projects.length, 'All projects should be returned');
+        }} ,
+        {name:'unknown tag returns 0', fn:function(){
+          const res=filterProjectsPure(DATA.projects,'','nonexistent-tag-xyz');
+          assertEqual(res.length, 0, 'Unknown tag should match none');
+        }},
+        {name:'search matches title (case-insensitive)', fn:function(){
+          const res=filterProjectsPure(DATA.projects,'securetask','all');
+          assertTrue(res.some(function(p){return /securetask/i.test(p.title)}), 'Should find SecureTask by title');
+        }},
+        {name:'tag filter only returns items that include the tag', fn:function(){
+          const res=filterProjectsPure(DATA.projects,'','security');
+          assertTrue(res.every(function(p){return (p.tags||[]).includes('security')}), 'Every result must have security tag');
+        }},
+        {name:'query + tag combine to narrow results', fn:function(){
+          const res=filterProjectsPure(DATA.projects,'dashboard','react');
+          // LiteDashboards has tag react and desc includes dashboards
+          assertTrue(res.length>=1, 'Expected at least one combined match');
+        }}
+      ];
+      let passed=0; let failed=0;
+      tests.forEach(function(t){
+        try{ t.fn(); log('✓ '+t.name,'pass'); passed++; }
+        catch(err){ log('✗ '+t.name+' — '+err.message,'fail'); failed++; }
+      });
+      log('— Summary: '+passed+' passed, '+failed+' failed —', failed? 'fail':'pass');
+      if(failed>0){ console.error('Some tests failed'); } else { console.log('All tests passed'); }
+    })();
+  </script>
+</body>
+</html>
